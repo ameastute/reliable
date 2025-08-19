@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Reliable Insurance Services</title>
+    
+    <link rel="icon" href="images/favicon-512.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.18/css/intlTelInput.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* --- FAQ Tab Styles --- */
+        .faq-tabs {
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 2.5rem;
+        }
+        .faq-tab-button {
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            background-color: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: -2px; /* Overlap the main border */
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .faq-tab-button:hover {
+            color: var(--primary-color);
+            background-color: var(--primary-light);
+        }
+        .faq-tab-button.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        .faq-tab-content {
+            display: none;
+        }
+        .faq-tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- FAQ Accordion Styles --- */
+        .faq-accordion .accordion-item {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .faq-accordion .accordion-header {
+            width: 100%;
+            text-align: left;
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-dark);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .faq-accordion .accordion-item:hover .accordion-header {
+            color: var(--primary-color);
+        }
+        .faq-accordion .accordion-item.open {
+             border-color: var(--primary-color);
+             box-shadow: 0 4px 15px rgba(89, 34, 96, 0.1);
+        }
+        .faq-accordion .accordion-item.open .accordion-header {
+            color: var(--primary-color);
+        }
+        .faq-accordion .accordion-icon {
+            transition: transform 0.3s ease;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        .faq-accordion .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .faq-accordion .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+        .faq-accordion .accordion-content-inner {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            border-top: 1px solid var(--border-color);
+        }
+        .faq-accordion .accordion-content-inner p {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="preloader">
+    <img src="images/favicon-512.png" alt="Reliable Insurance Logo Emblem" class="preloader-logo">
+</div>
+    <div class="background-pattern"></div>
+
+    <div id="topBar" style="background-color: #2c1030;" class="text-gray-300 text-sm z-50 relative">
+        <div class="container mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center max-w-7xl py-2">
+            <div class="flex items-center mb-2 md:mb-0 text-center md:text-left">
+                <i data-lucide="help-circle" class="h-4 w-4 mr-2 text-secondary flex-shrink-0"></i>
+                <p><span class="font-semibold text-white">Need Assistance?</span> Our experts are here to help you find the perfect plan.</p>
+            </div>
+            <div class="flex items-center space-x-4 md:space-x-6">
+                <a href="mailto:info@reliableinsurance.ae" class="flex items-center hover:text-white transition-colors duration-300"><i data-lucide="mail" class="h-4 w-4 mr-2"></i><span>info@reliableinsurance.ae</span></a>
+                <a href="tel:+971564886777" class="flex items-center hover:text-white transition-colors duration-300"><i data-lucide="phone" class="h-4 w-4 mr-2"></i><span>+971 56 488 6777</span></a>
+            </div>
+        </div>
+    </div>
+
+    <header id="mainHeader" class="bg-white sticky top-0 z-40 transition-shadow duration-300">
+        <nav class="container mx-auto px-6 lg:px-8 flex justify-between items-center max-w-7xl">
+            <div class="flex-shrink-0">
+                <a href="/" class="logo-link flex items-center">
+                    <img src="images/Reliable-Insurance-Services-Logo.png" alt="Reliable Insurance Services Logo" class="logo-img">
+                    <img src="images/favicon-512.png" alt="Reliable Insurance Icon" class="favicon-img">
+                </a>
+            </div>
+            <div class="hidden lg:flex items-center space-x-8">
+                <div class="relative group">
+                    <a href="/motor-insurance" class="nav-link text-gray-600 hover:text-primary font-medium flex items-center">
+                        Motor Insurance
+                        <i data-lucide="chevron-down" class="h-4 w-4 ml-1 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <div class="absolute top-full -left-4 pt-4 hidden group-hover:block z-50">
+                        <div class="bg-white border border-gray-200 rounded-lg shadow-xl dropdown-menu">
+                            <a href="/car-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Car Insurance</a>
+                            <a href="/bike-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Bike Insurance</a>
+                            <a href="/fleet-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Fleet Insurance</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <a href="/health-insurance" class="nav-link text-gray-600 hover:text-primary font-medium flex items-center">
+                        Health Insurance
+                        <i data-lucide="chevron-down" class="h-4 w-4 ml-1 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <div class="absolute top-full -left-4 pt-4 hidden group-hover:block z-50">
+                        <div class="bg-white border border-gray-200 rounded-lg shadow-xl dropdown-menu">
+                            <a href="/health-insurance" class="block w-64 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Health Insurance for All</a>
+                            <a href="/individual-health-insurance" class="block w-64 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light font-medium">Individual Health Insurance</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="/life-insurance" class="nav-link text-gray-600 hover:text-primary font-medium">Life Insurance</a>
+                <a href="/corporate-insurance" class="nav-link text-gray-600 hover:text-primary font-medium">Corporate Insurance</a>
+            </div>
+            <div class="hidden lg:flex items-center">
+                <button id="getQuoteBtnHeader" class="btn-gradient">
+                    Get a Quote
+                </button>
+            </div>
+            <button id="mobileMenuBtn" class="lg:hidden ml-4 p-2">
+                <i data-lucide="menu" class="h-8 w-8 text-gray-700"></i>
+            </button>
+        </nav>
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-200">
+    <div class="px-6 py-3">
+        <span class="block text-gray-800 font-semibold">Motor Insurance</span>
+        <div class="pl-4 mt-2 space-y-2">
+            <a href="/car-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Car Insurance</a>
+            <a href="/bike-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Bike Insurance</a>
+            <a href="/fleet-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Fleet Insurance</a>
+        </div>
+    </div>
+    <div class="px-6 py-3">
+        <span class="block text-gray-800 font-semibold">Health Insurance</span>
+        <div class="pl-4 mt-2 space-y-2">
+            <a href="/health-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Health Insurance for All</a>
+            <a href="/individual-health-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Individual Health Insurance</a>
+        </div>
+    </div>
+    <a href="/life-insurance" class="block px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary">Life Insurance</a>
+    <a href="/corporate-insurance" class="block px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary">Corporate Insurance</a>
+    <div class="p-4">
+        <button id="getQuoteBtnMobile" class="btn-gradient w-full">
+            Get a Quote
+        </button>
+    </div>
+</div>
+    </header>
+
+    <main>
+        <section class="py-20 bg-primary-light">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-primary">Frequently Asked Questions</h1>
+                <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">Have questions? We've got answers. Find what you're looking for below, or contact us for personalized support.</p>
+            </div>
+        </section>
+
+        <section class="py-24">
+            <div class="container mx-auto px-6 lg:px-8 max-w-5xl">
+                <div class="faq-tabs flex flex-wrap justify-center">
+                    <button class="faq-tab-button active" data-tab="general"><i data-lucide="shield"></i>General</button>
+                    <button class="faq-tab-button" data-tab="motor"><i data-lucide="car"></i>Motor</button>
+                    <button class="faq-tab-button" data-tab="health"><i data-lucide="heart-pulse"></i>Health</button>
+                    <button class="faq-tab-button" data-tab="corporate"><i data-lucide="building-2"></i>Corporate</button>
+                    <button class="faq-tab-button" data-tab="life"><i data-lucide="umbrella"></i>Life</button>
+                </div>
+
+                <div class="faq-accordion">
+                    <div id="general" class="faq-tab-content active">
+                        <div class="accordion-item"><button class="accordion-header"><span>How do I get an insurance quote?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Simply click "Get a Quote," choose your insurance type, fill out a brief form, and you'll instantly receive comparable quotes from the UAE's top providers.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Why use an insurance broker like Reliable?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>As your expert advisor, we offer unbiased advice, help you compare multiple options to find the best value, save you time and money, and assist you during the claims process, ensuring your interests are always protected.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What documents are needed to buy insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>For most policies, a valid Emirates ID is required. Motor insurance also requires a driving license and vehicle registration (Mulkiya). For other types, specific documents like trade licenses or visa details may be needed.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Is my online payment secure?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Absolutely. We use industry-standard SSL encryption and secure payment gateways to ensure all your financial information is protected and transactions are safe.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>How do I file a claim?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>You can file a claim directly with your insurance provider. However, we strongly recommend contacting us first. Our dedicated claims team will guide you through the process, assist with paperwork, and liaise with the insurer on your behalf to ensure a smooth and fair settlement.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Can I cancel my insurance policy?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Yes, you can typically cancel your policy. However, cancellation terms, conditions, and potential refunds vary between insurers and policy types. We can help you understand the specific cancellation process for your policy.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is a premium?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>A premium is the amount of money you pay to the insurance company on a regular basis (annually or in installments) to keep your insurance policy active.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is a deductible or excess?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>A deductible (or excess) is the fixed amount you must pay out-of-pocket for a claim before the insurance company starts to pay. For example, if your deductible is AED 500 and the repair cost is AED 3,000, you pay the first AED 500, and the insurer covers the remaining AED 2,500.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>How long does it take to get a policy?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>For many standard policies, such as motor and individual health, you can receive your policy documents online within minutes of completing the payment.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Can I renew my policy through your website?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Yes. We make renewals simple and hassle-free. Our team will contact you before your policy expires with renewal options and help you complete the process online.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Do you charge any fees for your service?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>No, our advisory and comparison services are completely free for you. We are compensated by the insurance companies for bringing them new customers, so you get expert advice and great prices at no extra cost.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What does "underwriting" mean?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Underwriting is the process insurance companies use to evaluate the risks associated with an insurance application. An underwriter assesses your information to determine if they can provide coverage and at what premium.</p></div></div></div>
+                    </div>
+
+                    <div id="motor" class="faq-tab-content">
+                        <div class="accordion-item"><button class="accordion-header"><span>What is the difference between Comprehensive and Third-Party insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Third-Party Liability (TPL) is the minimum legal requirement and covers injury or damage you cause to others. Comprehensive insurance includes TPL and also covers damage to your own vehicle from accidents, theft, and fire.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Is agency repair included in my policy?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Agency repair is an optional add-on for comprehensive policies, allowing your car to be fixed at the manufacturer's official dealership. It is typically available for the first 3-5 years of a vehicle's life.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is a No Claims Discount (NCD)?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>A No Claims Discount is a discount on your renewal premium that you earn for every year you do not make a claim on your policy. It's the insurer's way of rewarding you for being a safe driver.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Does my insurance cover me if I drive to Oman?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Many comprehensive policies include coverage for travel to Oman as an optional add-on. You must ensure you have this extension (often called an "Orange Card") before traveling to be covered.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is Personal Accident Cover for the driver and passengers?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>This is an important benefit that provides a lump-sum compensation in the unfortunate event of death or permanent disability resulting from a car accident. It can cover both the driver and the passengers.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Does my policy include roadside assistance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Most comprehensive insurance policies include 24/7 roadside assistance as a standard benefit. This service can help with breakdowns, flat tires, battery jump-starts, and towing.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What should I do immediately after a car accident?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>First, ensure everyone is safe. Then, move your vehicle to a safe location if possible and report the incident to the police immediately to obtain a police report. In Dubai, you can use the Dubai Police app for minor accidents. A police report is mandatory for filing an insurance claim.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Will my premium increase if I make a claim?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>If you make an "at-fault" claim, you will likely lose your No Claims Discount, which can increase your premium at the next renewal. For "non-fault" claims where the other party is responsible, your NCD is usually not affected.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What are "off-road" and "natural calamity" covers?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>These are optional add-ons. Off-road cover protects your vehicle against damages sustained while driving on unpaved roads or deserts. Natural calamity cover protects against damage from events like floods, storms, and hailstorms.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Does my insurance cover rental car costs?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>This is an optional benefit. You can add "rent-a-car" or "loss of use" cover to your comprehensive policy, which provides you with a replacement vehicle or a daily cash allowance while your car is being repaired after an accident.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Can I insure a modified car?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Yes, but you must declare all modifications to the insurer. Failure to do so can invalidate your policy. Some modifications may lead to a higher premium, and certain high-performance modifications might not be covered by all insurers.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>How is my car's value determined for insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>The value of your car, known as the Insured Declared Value (IDV), is its current market value. This is the maximum amount the insurer will pay out if your car is declared a total loss. It decreases each year due to depreciation.</p></div></div></div>
+                    </div>
+
+                    <div id="health" class="faq-tab-content">
+                        <div class="accordion-item"><button class="accordion-header"><span>Is health insurance mandatory in the UAE?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Yes, health insurance is mandatory for all residents in the UAE. Employers are required to provide coverage for their employees, and individuals are responsible for covering their dependents (e.g., spouse, children, parents).</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is a 'pre-existing condition'?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>A pre-existing condition is any illness or health issue you had before your health insurance policy started. Most policies cover these conditions after a specific waiting period (usually 6 months).</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is the difference between in-patient and out-patient cover?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>In-patient cover applies to treatments that require admission to a hospital (e.g., surgery, overnight stays). Out-patient cover applies to treatments that do not require hospital admission, such as doctor's consultations, lab tests, and pharmacy prescriptions.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What does 'deductible' and 'co-payment' mean in health insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>A deductible is a fixed amount you pay for your treatment before the insurer pays. A co-payment is a percentage of the total bill that you share with the insurer for every claim. For example, with a 20% co-payment on a AED 1,000 bill, you pay AED 200 and the insurer pays AED 800.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>How does the 'cashless' service work at hospitals?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>When you visit a hospital within your insurer's network, you can avail of cashless service. You simply present your insurance card, and the hospital communicates directly with the insurer to settle the bills (except for any applicable deductible or co-payment).</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Is maternity cover included in all plans?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Maternity cover is a standard benefit in most comprehensive health plans in the UAE, but it often has a waiting period (e.g., 6-12 months). It's important to check the terms and coverage limits for pre-natal, delivery, and post-natal care.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Can I cover my parents under my health insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Yes, as a sponsor in the UAE, you are required to provide health insurance for your parents. You can either add them to a family plan (if the insurer allows) or purchase a separate individual plan for them. We offer specialized "Elderly" plans for this purpose.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Are dental and optical treatments covered?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Basic health plans usually do not cover dental and optical treatments. However, they are available as optional add-on benefits in more comprehensive plans. Coverage limits and services vary widely, so it's important to check the policy details.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is a 'network' of hospitals?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>An insurer's network is a list of hospitals, clinics, and pharmacies where you can receive cashless medical services. Using a provider outside this network usually requires you to pay upfront and then claim for reimbursement.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Can I upgrade my health insurance plan?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Yes, you can upgrade your plan to include higher benefits or a wider network. The best time to do this is during your policy renewal to ensure a smooth transition without any gaps in coverage.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Does my UAE health insurance cover me when I travel abroad?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>It depends on your plan. Many comprehensive plans offer geographical coverage that includes international emergency medical treatment. Simpler plans might be limited to the UAE only. It is crucial to check your policy's geographical scope before traveling.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is the Health Insurance Authority?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Each Emirate has its own health authority (like the DHA in Dubai and DOH in Abu Dhabi) that regulates health insurance providers and policies to ensure they meet the mandatory legal standards for residents.</p></div></div></div>
+                    </div>
+
+                    <div id="corporate" class="faq-tab-content">
+                        <div class="accordion-item"><button class="accordion-header"><span>What insurance is mandatory for a business in the UAE?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>The primary mandatory insurances are Group Health Insurance for all employees (and their dependents, depending on the Emirate and company policy) and Workmen's Compensation insurance to cover workplace injuries.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is Group Health Insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>This is a single policy that provides health coverage for all employees of a company. It's often more cost-effective and easier to manage than individual policies and is a legal requirement for employers in the UAE.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What does Workmen's Compensation cover?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>This policy covers medical expenses, loss of wages, and provides compensation for disability or death if an employee suffers an injury or illness arising from their work.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is Professional Indemnity (PI) Insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>PI insurance protects businesses that provide professional advice or services (like consultants, lawyers, architects) against claims of negligence or mistakes that cause financial loss to a client.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is Public Liability Insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>This insurance covers your business against claims for injury to a third party (like a customer) or damage to their property that occurs on your business premises or as a result of your business operations.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is Property All-Risk Insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>This policy protects your business's physical assets, such as buildings, equipment, stock, and furniture, against a wide range of risks including fire, theft, flood, and accidental damage.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>How many employees do I need for a group plan?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>The minimum number of employees can vary by insurer, but typically, group plans are available for businesses with as few as 2-3 employees. We can find solutions for businesses of all sizes.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Can I cover employees' families in a group plan?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Yes, most group health plans can be extended to cover employees' dependents (spouses and children). In some Emirates, providing coverage for dependents is also a mandatory requirement for the employer.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is Directors and Officers (D&O) Liability Insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>D&O insurance protects the personal assets of a company's directors and officers against legal claims made against them for alleged wrongful acts or decisions made in their managerial capacity.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is Fleet Insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>If your business owns multiple vehicles (e.g., delivery vans, company cars), fleet insurance allows you to cover all of them under a single policy. This is often more cost-effective and easier to manage than insuring each vehicle individually.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>How are premiums for corporate insurance calculated?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Premiums are based on several factors, including the type and size of the business, the industry (risk level), the number of employees, the level of coverage chosen, and the company's claims history.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Why does my business need a broker for corporate insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Navigating corporate insurance is complex. As your broker, we analyze your business's unique risks, source competitive quotes from multiple insurers, help you structure a comprehensive and cost-effective insurance program, and provide dedicated support for claims.</p></div></div></div>
+                    </div>
+
+                    <div id="life" class="faq-tab-content">
+                        <div class="accordion-item"><button class="accordion-header"><span>What is the main purpose of Life Insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>The primary purpose of life insurance is to provide a tax-free, lump-sum payout to your loved ones (beneficiaries) in the event of your passing. This financial safety net can help them cover debts, mortgage payments, living expenses, and future goals like children's education.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is the difference between Term Life and Whole Life insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Term Life insurance provides pure protection for a specific period (e.g., 10, 20, or 30 years) and is generally more affordable. Whole Life insurance provides lifelong coverage and includes a cash value savings/investment component that grows over time.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>How much life insurance coverage do I need?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>A common rule of thumb is to have coverage that is 10-15 times your annual income. However, the ideal amount depends on your individual circumstances, including your debts, number of dependents, and future financial goals. Our advisors can help you calculate the precise amount you need.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What is Critical Illness Cover?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Critical Illness cover is a vital add-on or standalone policy that pays out a lump sum if you are diagnosed with a specific serious illness, such as cancer, heart attack, or stroke. This money can be used to cover medical bills, supplement lost income, or adapt your lifestyle.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Can an expat get life insurance in the UAE?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Yes, absolutely. Many insurers in the UAE offer life insurance policies specifically for expatriates. Many of these policies are internationally portable, meaning your coverage can continue even if you move to another country.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Who is a 'beneficiary'?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>The beneficiary is the person or people (e.g., spouse, children, or a trust) you designate to receive the payout from your life insurance policy in the event of your death.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Does life insurance only pay out upon death?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>While the primary benefit is the death payout, many policies offer "living benefits." Add-ons like Critical Illness cover, Total and Permanent Disability cover, and Terminal Illness cover can provide a payout while you are still alive if you suffer a qualifying event.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Do I need a medical exam to get life insurance?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>It depends on the coverage amount, your age, and your health history. For smaller coverage amounts, many insurers offer policies based on a health questionnaire alone. For larger amounts or if you have pre-existing conditions, a basic medical check-up may be required.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>How are life insurance premiums determined?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Premiums are based on risk factors including your age, gender, health status (including smoking habits), occupation, and the amount and term of coverage you choose. Younger, healthier individuals typically pay lower premiums.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>What happens if I stop paying my premiums?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>If you stop paying premiums for a term life policy, it will lapse, and your coverage will end. For a whole life policy with cash value, the policy might continue for a period using the accumulated value, or you may have other options available.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Can I have more than one life insurance policy?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>Yes, you can have multiple life insurance policies. People often do this to cover different needs, such as one policy for mortgage protection and another for income replacement for their family.</p></div></div></div>
+                        <div class="accordion-item"><button class="accordion-header"><span>Is the life insurance payout taxable in the UAE?</span><i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i></button><div class="accordion-content"><div class="accordion-content-inner"><p>In the UAE, the proceeds from a life insurance policy paid to a beneficiary are typically not subject to income tax, providing the full benefit to your family when they need it most.</p></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6 lg:px-8 max-w-5xl">
+                <div class="bg-primary-light p-12 rounded-xl text-center shadow-lg">
+                     <h2 class="text-3xl font-bold text-primary mb-4">Can't Find Your Answer?</h2>
+                    <p class="text-gray-600 text-lg max-w-2xl mx-auto mb-8">Our team is ready to help with any questions you might have. Contact us directly for personalized assistance.</p>
+                    <button class="contact-modal-trigger btn-gradient text-lg py-4 px-10">
+                        Contact an Expert
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-white">
+            <div class="bg-primary-light">
+                <div class="container mx-auto px-6 lg:px-8 py-8 text-center max-w-7xl">
+                    <img src="images/Reliable-Insurance-Services-Logo.png" alt="Reliable Insurance Services Logo" class="h-16 mx-auto mb-4">
+                    <p class="max-w-2xl mx-auto text-gray-600 mb-6">Your trusted partner for finding the best insurance plans in the UAE. We simplify insurance, making it accessible and affordable for everyone.</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="facebook" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="twitter" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="linkedin" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="instagram" class="h-6 w-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="background-color: var(--footer-dark-color);" class="text-white pt-12 pb-8">
+                <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-8 text-center sm:text-left">
+                        <div class="lg:col-span-1">
+                            <h4 class="font-semibold text-lg mb-4">Insurance</h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li><a href="/motor-insurance" class="hover:text-secondary transition-colors duration-300">Motor Insurance</a></li>
+                                <li><a href="/health-insurance" class="hover:text-secondary transition-colors duration-300">Health Insurance</a></li>
+                                <li><a href="/life-insurance" class="hover:text-secondary transition-colors duration-300">Life Insurance</a></li>
+                                <li><a href="/corporate-insurance" class="hover:text-secondary transition-colors duration-300">Corporate</a></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-1">
+                            <h4 class="font-semibold text-lg mb-4">Support</h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li><a href="/about" class="hover:text-secondary transition-colors duration-300">About Us</a></li>
+                                <li><a href="/faq" class="hover:text-secondary transition-colors duration-300">FAQs</a></li>
+                                <li><a href="/contact" class="hover:text-secondary transition-colors duration-300">Contact Us</a></li>
+                                <li><a href="/privacy-policy" class="hover:text-secondary transition-colors duration-300">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <h4 class="font-semibold text-lg mb-4">Contact Us</h4>
+                            <ul class="text-gray-300 space-y-3">
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="phone" class="h-5 w-5 mr-3 text-secondary"></i><span>+971 56 488 6777</span></li>
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="mail" class="h-5 w-5 mr-3 text-secondary"></i><span>a.askar@reliableinsurance.ae</span></li>
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="mail" class="h-5 w-5 mr-3 text-secondary"></i><span>info@reliableinsurance.ae</span></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-1">
+                             <h4 class="font-semibold text-lg mb-4">Insurance is provided by</h4>
+                             <div class="bg-white p-2 rounded-md inline-block">
+                                <img src="images/liberty_insurance.webp" alt="Insurance Provider Logo" class="h-12">
+                             </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
+                        <p>&copy; 2025 Reliable Insurance Services. All Rights Reserved. Developed by <a href="#" class="font-semibold hover:text-white transition-colors duration-300">Astute Online Solutions</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <div id="quoteModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-2xl w-full transform transition-all scale-95 opacity-0" id="quoteModalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">What type of insurance do you need?</h2>
+                <button id="closeQuoteModalBtn" class="p-2 rounded-full hover:bg-gray-200"><i data-lucide="x" class="h-6 w-6 text-gray-600"></i></button>
+            </div>
+            <p class="text-gray-500 mb-8">Select an option below to get started with your personalized quote.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                <a href="/motor-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="car" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Motor Insurance</span>
+                </a>
+                <a href="/health-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="heart-pulse" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Health Insurance</span>
+                </a>
+                <a href="/corporate-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="building-2" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Corporate Insurance</span>
+                </a>
+                <a href="/life-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="users" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Life Insurance</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div id="contactModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden p-4">
+        <div id="contactModalContent" class="consultant-form-wrapper transform transition-all scale-95 opacity-0">
+             <div class="form-header">
+                <div class="title-wrapper">
+                    <h1 class="form-title">Connect with an Expert</h1>
+                    <button id="closeContactModalBtn" class="close-btn-new">&times;</button>
+                </div>
+            </div>
+            <form id="contactForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                        <div class="error-message">Full name is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message">A valid email address is required.</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                    <div class="error-message" id="phone-error">A valid mobile number is required.</div>
+                </div>
+                <div class="form-group">
+                    <label for="insuranceService">Insurance Service of Interest</label>
+                    <select id="insuranceService" name="insuranceService" required>
+                        <option value="" disabled selected>Please select a service...</option>
+                        <option value="Motor Insurance">Motor Insurance</option>
+                        <option value="Health Insurance">Health Insurance</option>
+                        <option value="Life Insurance">Life Insurance</option>
+                        <option value="Corporate Insurance">Corporate Insurance</option>
+                    </select>
+                    <div class="error-message">Please select an insurance service.</div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" name="message" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Submit Request</button>
+            </form>
+        </div>
+    </div>
+    
+        <!-- === NEW: TIMED POPUP MODAL (v2) === -->
+    <div id="timedPopupModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-[60] hidden p-4">
+        <div id="timedPopupContent" class="timed-popup-container transform transition-all scale-95 opacity-0">
+            <div class="timed-popup-image">
+                <img src="images/callback-banner.png" alt="Friendly insurance consultant" class="object-cover w-full h-full">
+            </div>
+            <div class="timed-popup-form-section">
+                <div class="form-header">
+                    <div class="title-wrapper">
+                        <h1 class="form-title">Need Help Finding a Plan?</h1>
+                        <button id="closeTimedPopupBtn" class="close-btn-new">&times;</button>
+                    </div>
+                    <p class="text-gray-500 mt-2 text-sm">Leave your details and one of our expert consultants will call you back shortly!</p>
+                </div>
+                <form id="timedPopupForm" novalidate>
+                    <div class="form-group">
+                        <label for="popupFullName">Full Name</label>
+                        <input type="text" id="popupFullName" name="fullName" required>
+                        <div class="error-message">Full name is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupPhone">Mobile Number</label>
+                        <input type="tel" id="popupPhone" name="phone" required>
+                        <div class="error-message" id="popup-phone-error">A valid mobile number is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupEmail">Email Address (Optional)</label>
+                        <input type="email" id="popupEmail" name="email">
+                        <div class="error-message">A valid email is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupInsuranceService">Service of Interest (Optional)</label>
+                        <select id="popupInsuranceService" name="insuranceService">
+                            <option value="" disabled selected>Select a service...</option>
+                            <option value="Not Specified">Not Specified</option>
+                            <option value="Motor Insurance">Motor Insurance</option>
+                            <option value="Health Insurance">Health Insurance</option>
+                            <option value="Life Insurance">Life Insurance</option>
+                            <option value="Corporate Insurance">Corporate Insurance</option>
+                        </select>
+                        <div class="error-message">Please select a service.</div>
+                    </div>
+                    <button type="submit" class="btn-submit w-full">Request a Callback</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- === END OF TIMED POPUP MODAL === -->
+
+    <!-- === FLOATING ACTION BUTTONS START === -->
+    <div class="floating-action-buttons">
+        <a href="https://wa.me/971564886777" target="_blank" class="fab-icon fab-whatsapp" data-tooltip="Chat on WhatsApp">
+            <img src="images/whatsapp.svg" alt="Chat on WhatsApp" class="fab-svg-icon">
+        </a>
+    </div>
+    
+    <!-- === FLOATING ACTION BUTTONS END === -->
+    
+   <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/68a39ac1d12976191ccd9ab8/1j2vh91ht';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.18/js/intlTelInput.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            
+            // --- Tab Functionality ---
+            const tabs = document.querySelectorAll('.faq-tab-button');
+            const tabContents = document.querySelectorAll('.faq-tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = document.getElementById(tab.dataset.tab);
+
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    target.classList.add('active');
+                });
+            });
+
+            });
+    </script>
+    <script>
+    window.onload = function() {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            preloader.classList.add('loaded');
+        }
+    };
+</script>
+</body>
+</html>

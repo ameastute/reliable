@@ -1,0 +1,29 @@
+#
+# START LITESPEED / APACHE RULES FOR RELIABLE INSURANCE WEBSITE
+#
+# Enables the URL rewriting engine
+RewriteEngine On
+
+# Rule to remove index.html from the URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/
+RewriteRule ^index\.html$ / [R=301,L]
+
+# Rule to remove .html extension from other files
+# This checks if a file with .html exists for the request
+RewriteCond %{REQUEST_FILENAME}.html -f
+# And if it does, it serves that file
+RewriteRule ^([^/]+)$ $1.html [L]
+
+#
+# END LITESPEED / APACHE RULES
+#
+
+# BEGIN WordPress
+<IfModule mod_rewrite.c>
+RewriteBase /
+RewriteRule ^index.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress

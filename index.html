@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reliable Insurance Services - Your Trusted Partner in the UAE</title>
+    
+    <link rel="icon" href="images/favicon-512.png" type="image/png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.18/css/intlTelInput.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body class="bg-gray-50">
+    <div id="preloader">
+        <img src="images/favicon-512.png" alt="Reliable Insurance Logo Emblem" class="preloader-logo">
+    </div>
+    <div class="background-pattern"></div>
+
+    <div id="topBar" style="background-color: #2c1030;" class="text-gray-300 text-sm z-50 relative">
+        <div class="container mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center max-w-7xl py-2">
+            <div class="flex items-center mb-2 md:mb-0 text-center md:text-left">
+                <i data-lucide="help-circle" class="h-4 w-4 mr-2 text-secondary flex-shrink-0"></i>
+                <p><span class="font-semibold text-white">Need Assistance?</span> Our experts are here to help you find the perfect plan.</p>
+            </div>
+            <div class="flex items-center space-x-4 md:space-x-6">
+                <a href="mailto:info@reliableinsurance.ae" class="flex items-center hover:text-white transition-colors duration-300"><i data-lucide="mail" class="h-4 w-4 mr-2"></i><span>info@reliableinsurance.ae</span></a>
+                <a href="tel:+971564886777" class="flex items-center hover:text-white transition-colors duration-300"><i data-lucide="phone" class="h-4 w-4 mr-2"></i><span>+971 56 488 6777</span></a>
+            </div>
+        </div>
+    </div>
+
+    <header id="mainHeader" class="bg-white sticky top-0 z-40 transition-shadow duration-300">
+        <nav class="container mx-auto px-6 lg:px-8 flex justify-between items-center max-w-7xl">
+            <div class="flex-shrink-0">
+                <a href="/" class="logo-link flex items-center">
+                    <img src="images/Reliable-Insurance-Services-Logo.png" alt="Reliable Insurance Services Logo" class="logo-img">
+                    <img src="images/favicon-512.png" alt="Reliable Insurance Icon" class="favicon-img">
+                </a>
+            </div>
+            <div class="hidden lg:flex items-center space-x-8">
+                <div class="relative group">
+                    <a href="/motor-insurance" class="nav-link text-gray-600 hover:text-primary font-medium flex items-center">
+                        Motor Insurance
+                        <i data-lucide="chevron-down" class="h-4 w-4 ml-1 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <div class="absolute top-full -left-4 pt-4 hidden group-hover:block z-50">
+                        <div class="bg-white border border-gray-200 rounded-lg shadow-xl dropdown-menu">
+                            <a href="/car-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Car Insurance</a>
+                            <a href="/bike-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Bike Insurance</a>
+                            <a href="/fleet-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Fleet Insurance</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <a href="/health-insurance" class="nav-link text-gray-600 hover:text-primary font-medium flex items-center">
+                        Health Insurance
+                        <i data-lucide="chevron-down" class="h-4 w-4 ml-1 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <div class="absolute top-full -left-4 pt-4 hidden group-hover:block z-50">
+                        <div class="bg-white border border-gray-200 rounded-lg shadow-xl dropdown-menu">
+                            <a href="/health-insurance" class="block w-64 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Health Insurance for All</a>
+                            <a href="/individual-health-insurance" class="block w-64 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light font-medium">Individual Health Insurance</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="/life-insurance" class="nav-link text-gray-600 hover:text-primary font-medium">Life Insurance</a>
+                <a href="/corporate-insurance" class="nav-link text-gray-600 hover:text-primary font-medium">Corporate Insurance</a>
+            </div>
+            <div class="hidden lg:flex items-center">
+                <button id="getQuoteBtnHeader" class="btn-gradient">
+                    Get a Quote
+                </button>
+            </div>
+            <button id="mobileMenuBtn" class="lg:hidden ml-4 p-2">
+                <i data-lucide="menu" class="h-8 w-8 text-gray-700"></i>
+            </button>
+        </nav>
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-200">
+            <div class="px-6 py-3">
+                <span class="block text-gray-800 font-semibold">Motor Insurance</span>
+                <div class="pl-4 mt-2 space-y-2">
+                    <a href="/car-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Car Insurance</a>
+                    <a href="/bike-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Bike Insurance</a>
+                    <a href="/fleet-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Fleet Insurance</a>
+                </div>
+            </div>
+            <div class="px-6 py-3">
+                <span class="block text-gray-800 font-semibold">Health Insurance</span>
+                <div class="pl-4 mt-2 space-y-2">
+                    <a href="/health-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Health Insurance for All</a>
+                    <a href="/individual-health-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Individual Health Insurance</a>
+                </div>
+            </div>
+            <a href="/life-insurance" class="block px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary">Life Insurance</a>
+            <a href="/corporate-insurance" class="block px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary">Corporate Insurance</a>
+            <div class="p-4">
+                <button id="getQuoteBtnMobile" class="btn-gradient w-full">
+                    Get a Quote
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section text-white py-24 md:py-40">
+            <div class="hero-gradient-overlay"></div>
+            <div class="hidden md:block">
+                <div class="floating-icon floating-icon-1"><i data-lucide="car" class="h-8 w-8"></i></div>
+                <div class="floating-icon floating-icon-2"><i data-lucide="heart-pulse" class="h-8 w-8"></i></div>
+                <div class="floating-icon floating-icon-3"><i data-lucide="home" class="h-8 w-8"></i></div>
+                <div class="floating-icon floating-icon-4"><i data-lucide="shield" class="h-8 w-8"></i></div>
+            </div>
+            <div class="container mx-auto px-6 lg:px-8 text-center z-10 relative max-w-7xl">
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">Fast, Fair & Simple Insurance in the UAE</h1>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto mb-8 text-purple-200">Compare quotes from 34+ top insurers in minutes and save big on your premiums. Your reliable partner for all insurance needs.</p>
+                <button id="getQuoteBtnHero" class="btn-gradient text-lg py-4 px-10">Get Your Free Quote Now</button>
+            </div>
+        </section>
+
+        <section class="py-24 bg-white"><div class="container mx-auto px-6 lg:px-8 max-w-7xl"><div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-bold text-gray-800">Why Choose Reliable Insurance?</h2><p class="text-gray-500 mt-4 max-w-3xl mx-auto">Choosing an insurance partner is a big decision. We are dedicated to making your experience seamless, transparent, and valuable. Here’s what sets us apart from the rest.</p></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"><div class="bg-gray-50 p-8 rounded-lg text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl"><i data-lucide="award" class="h-12 w-12 text-secondary mx-auto mb-4"></i><h3 class="text-xl font-semibold text-gray-800 mb-2">Best Price, Guaranteed</h3><p class="text-gray-600">Our intelligent algorithms and strong partnerships ensure you get the best deal.</p></div><div class="bg-gray-50 p-8 rounded-lg text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl"><i data-lucide="user-check" class="h-12 w-12 text-secondary mx-auto mb-4"></i><h3 class="text-xl font-semibold text-gray-800 mb-2">Personalized Recommendations</h3><p class="text-gray-600">Get tailored advice to find the perfect coverage for your unique needs.</p></div><div class="bg-gray-50 p-8 rounded-lg text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl"><i data-lucide="headset" class="h-12 w-12 text-secondary mx-auto mb-4"></i><h3 class="text-xl font-semibold text-gray-800 mb-2">Dedicated Customer Support</h3><p class="text-gray-600">Our expert advisors are here to help you every step of the way, from purchase to claims.</p></div><div class="bg-gray-50 p-8 rounded-lg text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl"><i data-lucide="file-check-2" class="h-12 w-12 text-secondary mx-auto mb-4"></i><h3 class="text-xl font-semibold text-gray-800 mb-2">Transparent Policies</h3><p class="text-gray-600">No hidden fees or confusing jargon. We believe in complete transparency.</p></div></div></div></section>
+
+        <section class="journey-section" id="journeySection">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl relative z-10">
+                <div class="text-center mb-8">
+                    <h2 class="section-title-v3">Your Journey to Instant Coverage</h2>
+                </div>
+                 <div class="flex justify-center items-center mb-12">
+                    <div class="google-rating-box">
+                        <svg class="google-logo-svg" viewBox="0 0 533.5 544.3" xmlns="http://www.w3.org/2000/svg"><path d="M533.5 278.4c0-18.5-1.5-37.1-4.7-55.3H272.1v104.8h147c-6.1 33.8-25.7 63.7-54.4 82.7v68h87.7c51.5-47.4 81.1-117.4 81.1-200.2z" fill="#4285f4"></path><path d="M272.1 544.3c73.4 0 135.3-24.1 180.4-65.7l-87.7-68c-24.4 16.6-55.9 26-92.6 26-71 0-131.2-47.9-152.8-112.3H28.9v70.1c46.2 91.9 140.3 149.9 243.2 149.9z" fill="#34a853"></path><path d="M119.3 324.3c-11.4-33.8-11.4-70.4 0-104.2V150H28.9c-38.6 76.9-38.6 167.5 0 244.4l90.4-70.1z" fill="#fbbc04"></path><path d="M272.1 107.7c38.8-.6 76.3 14 104.4 40.8l77.7-77.7C405 24.6 340.1 0 272.1 0 169.2 0 75.1 58 28.9 150l90.4 70.1c21.5-64.5 81.8-112.4 152.8-112.4z" fill="#ea4335"></path></svg>
+                        <span><strong>4.7 / 5</strong> Google Rating</span>
+                        <div class="flex items-center ml-2">
+                           <i data-lucide="star" class="star-icon filled"></i>
+                           <i data-lucide="star" class="star-icon filled"></i>
+                           <i data-lucide="star" class="star-icon filled"></i>
+                           <i data-lucide="star" class="star-icon filled"></i>
+                           <i data-lucide="star" class="star-icon half"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="journey-timeline-container">
+                    <div class="journey-timeline-line" id="journeyTimeline"></div>
+                    <div class="journey-steps-wrapper">
+                        <div class="journey-step-card">
+                            <div class="step-number-bg">01</div>
+                            <div class="journey-icon-wrapper"><i data-lucide="upload" class="h-10 w-10"></i></div>
+                            <h3 class="journey-step-title">Upload Details</h3>
+                            <p class="journey-step-description">Provide your basic information securely in a few clicks.</p>
+                        </div>
+                        <div class="journey-step-card">
+                            <div class="step-number-bg">02</div>
+                            <div class="journey-icon-wrapper"><i data-lucide="clipboard-list" class="h-10 w-10"></i></div>
+                            <h3 class="journey-step-title">Check Quotes</h3>
+                            <p class="journey-step-description">Instantly compare personalized quotes from top insurers.</p>
+                        </div>
+                        <div class="journey-step-card">
+                            <div class="step-number-bg">03</div>
+                            <div class="journey-icon-wrapper"><i data-lucide="credit-card" class="h-10 w-10"></i></div>
+                            <h3 class="journey-step-title">Make Payment</h3>
+                             <p class="journey-step-description">Choose your plan and pay securely through our portal.</p>
+                        </div>
+                        <div class="journey-step-card">
+                            <div class="step-number-bg">04</div>
+                            <div class="journey-icon-wrapper"><i data-lucide="file-check-2" class="h-10 w-10"></i></div>
+                            <h3 class="journey-step-title">Get Policy</h3>
+                             <p class="journey-step-description">Receive your insurance policy instantly via email.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-20 text-center">
+                    <button class="btn-gradient text-lg py-4 px-10" id="getQuoteBtnCta">
+                        Get Started Now
+                        <i data-lucide="arrow-right" class="cta-arrow"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <section class="py-24 bg-primary-light"><div class="container mx-auto px-6 lg:px-8 max-w-7xl flex flex-wrap items-center"><div class="w-full md:w-1/2 lg:w-2/3 pr-0 md:pr-12 mb-8 md:mb-0"><h2 class="text-3xl font-bold text-primary mb-3">Get Your Personal Insurance Consultant</h2><p class="text-gray-600 mb-6">Navigating insurance can be complex. Let one of our expert consultants guide you. They'll help you understand your options, find the best policy, and answer all your questions. Fill out the form to get started.</p><button class="contact-modal-trigger btn-gradient">Contact Now</button></div><div class="w-full md:w-1/2 lg:w-1/3"><img src="images/insurance-consultant-01.png" alt="Insurance Consultant" class="rounded-lg"></div></div></section>
+        
+        <section class="partners-section">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                <div class="text-center mb-16">
+                     <h2 class="section-title-v3">Our Trusted Partners</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                    <div class="seal-of-approval-box">
+                        <p class="seal-text">
+                           Insurance provided by <span class="font-semibold text-primary">Liberty Insurance Brokers</span> Licensed by <strong class="font-semibold">Central Bank of UAE</strong>.
+                        </p>
+                        <img src="images/central-bank-uae.png" alt="Central Bank of UAE Logo" class="central-bank-logo">
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <div class="logo-slider-container">
+                            <div class="logo-slider">
+                                <div class="logo-track">
+                                    <div class="slide"><img src="images/adnic.png" alt="ADNIC Logo"></div>
+                                    <div class="slide"><img src="images/aman.png" alt="Aman Logo"></div>
+                                    <div class="slide"><img src="images/arabia.png" alt="Arabia Insurance Logo"></div>
+                                    <div class="slide"><img src="images/AXA.png" alt="AXA Logo"></div>
+                                    <div class="slide"><img src="images/dubai.png" alt="Dubai Insurance Logo"></div>
+                                    <div class="slide"><img src="images/fidelity-united.png" alt="Fidelity United Logo"></div>
+                                    <div class="slide"><img src="images/insurance-house.png" alt="Insurance House Logo"></div>
+                                    <div class="slide"><img src="images/Noor-Takaful.png" alt="Noor Takaful Logo"></div>
+                                    <div class="slide"><img src="images/orient_insurance-removebg-preview.png" alt="Orient Insurance Logo"></div>
+                                    <div class="slide"><img src="images/rak.png" alt="RAK Insurance Logo"></div>
+                                    <div class="slide"><img src="images/The_Oriental_Insurance_Company_Logo.png" alt="The Oriental Insurance Logo"></div>
+                                    <div class="slide"><img src="images/union.png" alt="Union Insurance Logo"></div>
+                                    <div class="slide"><img src="images/watania.png" alt="Watania Logo"></div>
+                                    <div class="slide"><img src="images/takaful.png" alt="Takaful Logo"></div>
+                                    <div class="slide"><img src="images/aetna.png" alt="Aetna Logo"></div>
+                                    <div class="slide"><img src="images/bupa.png" alt="Bupa Logo"></div>
+                                    <div class="slide"><img src="images/salama.png" alt="Salama Logo"></div>
+                                    <div class="slide"><img src="images/oman.png" alt="Oman Insurance Logo"></div>
+                                    <div class="slide"><img src="images/alliance.png" alt="Alliance Logo"></div>
+                                    <div class="slide"><img src="images/tokio-marine.png" alt="Tokio Marine Logo"></div>
+                                    <div class="slide"><img src="images/metlife.png" alt="Metlife Logo"></div>
+                                    <div class="slide"><img src="images/emirates.png" alt="Emirates Insurance Logo"></div>
+                                    <div class="slide"><img src="images/takaful.png" alt="Takaful Logo"></div>
+                                     <div class="slide"><img src="images/adnic.png" alt="ADNIC Logo"></div>
+                                    <div class="slide"><img src="images/aman.png" alt="Aman Logo"></div>
+                                    <div class="slide"><img src="images/arabia.png" alt="Arabia Insurance Logo"></div>
+                                    <div class="slide"><img src="images/AXA.png" alt="AXA Logo"></div>
+                                    <div class="slide"><img src="images/dubai.png" alt="Dubai Insurance Logo"></div>
+                                    <div class="slide"><img src="images/fidelity-united.png" alt="Fidelity United Logo"></div>
+                                    <div class="slide"><img src="images/insurance-house.png" alt="Insurance House Logo"></div>
+                                    <div class="slide"><img src="images/Noor-Takaful.png" alt="Noor Takaful Logo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-24 bg-white"><div class="container mx-auto px-6 lg:px-8 max-w-7xl"><div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-bold text-gray-800">Frequently Asked Questions</h2><p class="text-gray-500 mt-2 max-w-3xl mx-auto">Have questions? We've got answers. Below are some of the most common questions we get from our customers. If you can't find what you're looking for, please don't hesitate to contact us.</p></div><div class="flex flex-wrap items-center -mx-4"><div class="w-full lg:w-1/2 px-4 mb-8 lg:mb-0"><img src="images/faq-01.png" alt="FAQ" class="rounded-lg"></div><div class="w-full lg:w-1/2 px-4"><div class="accordion-item bg-white border border-gray-200 rounded-lg mb-3"><button class="accordion-header w-full text-left p-5 font-semibold flex justify-between items-center text-primary">How do I get an insurance quote?<i data-lucide="chevron-down" class="accordion-icon h-5 w-5 transition-transform"></i></button><div class="accordion-content"><p class="p-5 pt-0 text-gray-600">Click "Get a Quote", select your desired insurance, fill out a short form, and receive instant quotes from multiple providers.</p></div></div><div class="accordion-item bg-white border border-gray-200 rounded-lg mb-3"><button class="accordion-header w-full text-left p-5 font-semibold flex justify-between items-center text-primary">What documents do I need?<i data-lucide="chevron-down" class="accordion-icon h-5 w-5 transition-transform"></i></button><div class="accordion-content"><p class="p-5 pt-0 text-gray-600">You'll need your Emirates ID. For motor insurance, you also need your driving license and vehicle registration (Mulkiya).</p></div></div><div class="accordion-item bg-white border border-gray-200 rounded-lg mb-3"><button class="accordion-header w-full text-left p-5 font-semibold flex justify-between items-center text-primary">Is my online payment secure?<i data-lucide="chevron-down" class="accordion-icon h-5 w-5 transition-transform"></i></button><div class="accordion-content"><p class="p-5 pt-0 text-gray-600">Yes, we use industry-standard encryption and secure payment gateways to protect your financial information.</p></div></div><div class="accordion-item bg-white border border-gray-200 rounded-lg mb-3"><button class="accordion-header w-full text-left p-5 font-semibold flex justify-between items-center text-primary">How do I file a claim?<i data-lucide="chevron-down" class="accordion-icon h-5 w-5 transition-transform"></i></button><div class="accordion-content"><p class="p-5 pt-0 text-gray-600">You can file a claim directly with the insurance provider or contact our dedicated support team, and we will guide you through the process.</p></div></div><div class="accordion-item bg-white border border-gray-200 rounded-lg mb-3"><button class="accordion-header w-full text-left p-5 font-semibold flex justify-between items-center text-primary">Why should I use an insurance broker?<i data-lucide="chevron-down" class="accordion-icon h-5 w-5 transition-transform"></i></button><div class="accordion-content"><p class="p-5 pt-0 text-gray-600">A broker provides expert, unbiased advice, helps you compare multiple options to find the best value, and assists you during claims.</p></div></div><div class="accordion-item bg-white border border-gray-200 rounded-lg mb-3"><button class="accordion-header w-full text-left p-5 font-semibold flex justify-between items-center text-primary">Can I cancel my policy?<i data-lucide="chevron-down" class="accordion-icon h-5 w-5 transition-transform"></i></button><div class="accordion-content"><p class="p-5 pt-0 text-gray-600">Cancellation policies vary by provider. We can help you understand the terms and conditions before you purchase.</p></div></div></div></div></div></section>
+
+        <section class="py-24 bg-gradient-to-r from-[#592260] to-[#00a89c] text-white">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold mb-4">Still Have Questions?</h2>
+                    <p class="mb-8 max-w-2xl mx-auto opacity-90">Our dedicated team is here to help you with any questions or concerns you may have. We're available every day to provide you with the support you need.</p>
+                    <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+                        <div class="flex items-center text-lg">
+                            <i data-lucide="clock" class="h-6 w-6 mr-3"></i>
+                            <span class="font-semibold">Support: 8am - 10pm</span>
+                        </div>
+                         <a href="tel:+971564886777" class="flex items-center text-lg font-semibold hover:text-gray-200 transition-colors">
+                            <i data-lucide="phone-call" class="h-6 w-6 mr-3"></i>
+                            <span>+971 56 488 6777</span>
+                        </a>
+                        <a href="mailto:info@reliableinsurance.ae" class="flex items-center text-lg font-semibold hover:text-gray-200 transition-colors">
+                            <i data-lucide="mail" class="h-6 w-6 mr-3"></i>
+                            <span>info@reliableinsurance.ae</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="bg-white">
+            <div class="bg-primary-light">
+                <div class="container mx-auto px-6 lg:px-8 py-8 text-center max-w-7xl">
+                    <img src="images/Reliable-Insurance-Services-Logo.png" alt="Reliable Insurance Services Logo" class="h-16 mx-auto mb-4">
+                    <p class="max-w-2xl mx-auto text-gray-600 mb-6">Your trusted partner for finding the best insurance plans in the UAE. We simplify insurance, making it accessible and affordable for everyone.</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="facebook" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="twitter" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="linkedin" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="instagram" class="h-6 w-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="background-color: var(--footer-dark-color);" class="text-white pt-12 pb-8">
+                <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-8 text-center sm:text-left">
+                        <div class="lg:col-span-1">
+                            <h4 class="font-semibold text-lg mb-4">Insurance</h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li><a href="/motor-insurance" class="hover:text-secondary transition-colors duration-300">Motor Insurance</a></li>
+                                <li><a href="/health-insurance" class="hover:text-secondary transition-colors duration-300">Health Insurance</a></li>
+                                <li><a href="/life-insurance" class="hover:text-secondary transition-colors duration-300">Life Insurance</a></li>
+                                <li><a href="/corporate-insurance" class="hover:text-secondary transition-colors duration-300">Corporate</a></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-1">
+                            <h4 class="font-semibold text-lg mb-4">Support</h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li><a href="/about" class="hover:text-secondary transition-colors duration-300">About Us</a></li>
+                                <li><a href="/faq" class="hover:text-secondary transition-colors duration-300">FAQs</a></li>
+                                <li><a href="/contact" class="hover:text-secondary transition-colors duration-300">Contact Us</a></li>
+                                <li><a href="/privacy-policy" class="hover:text-secondary transition-colors duration-300">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <h4 class="font-semibold text-lg mb-4">Contact Us</h4>
+                            <ul class="text-gray-300 space-y-3">
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="phone" class="h-5 w-5 mr-3 text-secondary"></i><span>+971 56 488 6777</span></li>
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="mail" class="h-5 w-5 mr-3 text-secondary"></i><span>a.askar@reliableinsurance.ae</span></li>
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="mail" class="h-5 w-5 mr-3 text-secondary"></i><span>info@reliableinsurance.ae</span></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-1">
+                             <h4 class="font-semibold text-lg mb-4">Insurance is provided by</h4>
+                             <div class="bg-white p-2 rounded-md inline-block">
+                                <img src="images/liberty_insurance.webp" alt="Insurance Provider Logo" class="h-12">
+                             </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
+                        <p>&copy; 2025 Reliable Insurance Services. All Rights Reserved. Developed by <a href="#" class="font-semibold hover:text-white transition-colors duration-300">Astute Online Solutions</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+    
+    <!-- === ALL MODALS START HERE === -->
+
+    <!-- Quote Selection Modal -->
+    <div id="quoteModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-2xl w-full transform transition-all scale-95 opacity-0" id="quoteModalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">What type of insurance do you need?</h2>
+                <button id="closeQuoteModalBtn" class="p-2 rounded-full hover:bg-gray-200"><i data-lucide="x" class="h-6 w-6 text-gray-600"></i></button>
+            </div>
+            <p class="text-gray-500 mb-8">Select an option below to get started with your personalized quote.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                <a href="/motor-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="car" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Motor Insurance</span>
+                </a>
+                <a href="/health-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="heart-pulse" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Health Insurance</span>
+                </a>
+                <a href="/corporate-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="building-2" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Corporate Insurance</span>
+                </a>
+                <a href="/life-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="users" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Life Insurance</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Consultant Modal -->
+    <div id="contactModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden p-4">
+        <div id="contactModalContent" class="consultant-form-wrapper transform transition-all scale-95 opacity-0">
+             <div class="form-header">
+                <div class="title-wrapper">
+                    <h1 class="form-title">Connect with an Expert</h1>
+                    <button id="closeContactModalBtn" class="close-btn-new">&times;</button>
+                </div>
+            </div>
+            <form id="contactForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                        <div class="error-message">Full name is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message">A valid email address is required.</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                    <div class="error-message" id="phone-error">A valid mobile number is required.</div>
+                </div>
+                <div class="form-group">
+                    <label for="insuranceService">Insurance Service of Interest</label>
+                    <select id="insuranceService" name="insuranceService" required>
+                        <option value="" disabled selected>Please select a service...</option>
+                        <option value="Motor Insurance">Motor Insurance</option>
+                        <option value="Health Insurance">Health Insurance</option>
+                        <option value="Life Insurance">Life Insurance</option>
+                        <option value="Corporate Insurance">Corporate Insurance</option>
+                    </select>
+                    <div class="error-message">Please select an insurance service.</div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" name="message" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- === NEW: TIMED POPUP MODAL (v2) === -->
+    <div id="timedPopupModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-[60] hidden p-4">
+        <div id="timedPopupContent" class="timed-popup-container transform transition-all scale-95 opacity-0">
+            <div class="timed-popup-image">
+                <img src="images/callback-banner.png" alt="Friendly insurance consultant" class="object-cover w-full h-full">
+            </div>
+            <div class="timed-popup-form-section">
+                <div class="form-header">
+                    <div class="title-wrapper">
+                        <h1 class="form-title">Need Help Finding a Plan?</h1>
+                        <button id="closeTimedPopupBtn" class="close-btn-new">&times;</button>
+                    </div>
+                    <p class="text-gray-500 mt-2 text-sm">Leave your details and one of our expert consultants will call you back shortly!</p>
+                </div>
+                <form id="timedPopupForm" novalidate>
+                    <div class="form-group">
+                        <label for="popupFullName">Full Name</label>
+                        <input type="text" id="popupFullName" name="fullName" required>
+                        <div class="error-message">Full name is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupPhone">Mobile Number</label>
+                        <input type="tel" id="popupPhone" name="phone" required>
+                        <div class="error-message" id="popup-phone-error">A valid mobile number is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupEmail">Email Address (Optional)</label>
+                        <input type="email" id="popupEmail" name="email">
+                        <div class="error-message">A valid email is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupInsuranceService">Service of Interest (Optional)</label>
+                        <select id="popupInsuranceService" name="insuranceService">
+                            <option value="" disabled selected>Select a service...</option>
+                            <option value="Not Specified">Not Specified</option>
+                            <option value="Motor Insurance">Motor Insurance</option>
+                            <option value="Health Insurance">Health Insurance</option>
+                            <option value="Life Insurance">Life Insurance</option>
+                            <option value="Corporate Insurance">Corporate Insurance</option>
+                        </select>
+                        <div class="error-message">Please select a service.</div>
+                    </div>
+                    <button type="submit" class="btn-submit w-full">Request a Callback</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- === END OF TIMED POPUP MODAL === -->
+
+    <!-- === FLOATING ACTION BUTTONS START === -->
+    <div class="floating-action-buttons">
+        <a href="https://wa.me/971564886777" target="_blank" class="fab-icon fab-whatsapp" data-tooltip="Chat on WhatsApp">
+            <img src="images/whatsapp.svg" alt="Chat on WhatsApp" class="fab-svg-icon">
+        </a>
+    </div>
+    
+    <!-- === FLOATING ACTION BUTTONS END === -->
+    
+   <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/68a39ac1d12976191ccd9ab8/1j2vh91ht';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.18/js/intlTelInput.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script src="js/script.js"></script>
+    <script>
+        window.onload = function() {
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.classList.add('loaded');
+            }
+        };
+    </script>
+</body>
+</html>

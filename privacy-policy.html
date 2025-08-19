@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Reliable Insurance Services</title>
+    
+    <link rel="icon" href="images/favicon-512.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.18/css/intlTelInput.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .policy-accordion .accordion-item {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .policy-accordion .accordion-item:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            border-color: var(--primary-color);
+        }
+        .policy-accordion .accordion-header {
+            width: 100%;
+            text-align: left;
+            padding: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--primary-color);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .policy-accordion .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .policy-accordion .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+        .policy-accordion .accordion-content-inner {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        /* Custom prose styles for policy content */
+        .policy-prose h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .policy-prose p {
+            margin-bottom: 1rem;
+        }
+        .policy-prose ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .policy-prose ul li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .policy-prose ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0.5rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <div id="preloader">
+    <img src="images/favicon-512.png" alt="Reliable Insurance Logo Emblem" class="preloader-logo">
+</div>
+    <div class="background-pattern"></div>
+
+    <div id="topBar" style="background-color: #2c1030;" class="text-gray-300 text-sm z-50 relative">
+        <div class="container mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center max-w-7xl py-2">
+            <div class="flex items-center mb-2 md:mb-0 text-center md:text-left">
+                <i data-lucide="help-circle" class="h-4 w-4 mr-2 text-secondary flex-shrink-0"></i>
+                <p><span class="font-semibold text-white">Need Assistance?</span> Our experts are here to help you find the perfect plan.</p>
+            </div>
+            <div class="flex items-center space-x-4 md:space-x-6">
+                <a href="mailto:info@reliableinsurance.ae" class="flex items-center hover:text-white transition-colors duration-300"><i data-lucide="mail" class="h-4 w-4 mr-2"></i><span>info@reliableinsurance.ae</span></a>
+                <a href="tel:+971564886777" class="flex items-center hover:text-white transition-colors duration-300"><i data-lucide="phone" class="h-4 w-4 mr-2"></i><span>+971 56 488 6777</span></a>
+            </div>
+        </div>
+    </div>
+    
+    <header id="mainHeader" class="bg-white sticky top-0 z-40 transition-shadow duration-300">
+        <nav class="container mx-auto px-6 lg:px-8 flex justify-between items-center max-w-7xl">
+            <div class="flex-shrink-0">
+                <a href="/" class="logo-link flex items-center">
+                    <img src="images/Reliable-Insurance-Services-Logo.png" alt="Reliable Insurance Services Logo" class="logo-img">
+                    <img src="images/favicon-512.png" alt="Reliable Insurance Icon" class="favicon-img">
+                </a>
+            </div>
+            <div class="hidden lg:flex items-center space-x-8">
+                <div class="relative group">
+                    <a href="/motor-insurance" class="nav-link text-gray-600 hover:text-primary font-medium flex items-center">
+                        Motor Insurance
+                        <i data-lucide="chevron-down" class="h-4 w-4 ml-1 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <div class="absolute top-full -left-4 pt-4 hidden group-hover:block z-50">
+                        <div class="bg-white border border-gray-200 rounded-lg shadow-xl dropdown-menu">
+                            <a href="/car-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Car Insurance</a>
+                            <a href="/bike-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Bike Insurance</a>
+                            <a href="/fleet-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Fleet Insurance</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                        <a href="/health-insurance" class="nav-link text-gray-600 hover:text-primary font-medium flex items-center">
+                            Health Insurance
+                            <i data-lucide="chevron-down" class="h-4 w-4 ml-1 transition-transform group-hover:rotate-180"></i>
+                        </a>
+                        <div class="absolute top-full -left-4 pt-4 hidden group-hover:block z-50">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-xl dropdown-menu">
+                                <a href="/health-insurance" class="block w-64 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Health Insurance for All</a>
+                                <a href="/individual-health-insurance" class="block w-64 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light font-medium">Individual Health Insurance</a>
+                            </div>
+                        </div>
+                    </div>
+                <a href="/life-insurance" class="nav-link text-gray-600 hover:text-primary font-medium">Life Insurance</a>
+                <a href="/corporate-insurance" class="nav-link text-gray-600 hover:text-primary font-medium">Corporate Insurance</a>
+            </div>
+            <div class="hidden lg:flex items-center">
+                <button id="getQuoteBtnHeader" class="btn-gradient">
+                    Get a Quote
+                </button>
+            </div>
+            <button id="mobileMenuBtn" class="lg:hidden ml-4 p-2">
+                <i data-lucide="menu" class="h-8 w-8 text-gray-700"></i>
+            </button>
+        </nav>
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-200">
+            <div class="px-6 py-3">
+                <span class="block text-gray-800 font-semibold">Motor Insurance</span>
+                <div class="pl-4 mt-2 space-y-2">
+                    <a href="/car-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Car Insurance</a>
+                    <a href="/bike-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Bike Insurance</a>
+                    <a href="/fleet-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Fleet Insurance</a>
+                </div>
+            </div>
+            <div class="px-6 py-3">
+                <span class="block text-gray-800 font-semibold">Health Insurance</span>
+                <div class="pl-4 mt-2 space-y-2">
+                    <a href="/health-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Health Insurance for All</a>
+                    <a href="/individual-health-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Individual Health Insurance</a>
+                </div>
+            </div>
+            <a href="/life-insurance" class="block px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary">Life Insurance</a>
+            <a href="/corporate-insurance" class="block px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary">Corporate Insurance</a>
+            <div class="p-4">
+                <button id="getQuoteBtnMobile" class="btn-gradient w-full">
+                    Get a Quote
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="py-20 bg-primary-light">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-primary">Privacy Policy</h1>
+                <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">Your trust is important to us. This policy outlines how we collect, use, and protect your personal information.</p>
+                <p class="text-sm text-gray-500 mt-2">Last Updated: July 28, 2025</p>
+            </div>
+        </section>
+
+        <section class="py-24">
+            <div class="container mx-auto px-6 lg:px-8 max-w-4xl">
+                <div class="text-center text-gray-600 mb-12">
+                    <p>Reliable Insurance Services ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website. Please read this policy carefully. By using our site, you agree to the collection and use of information in accordance with this policy.</p>
+                    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mt-8 text-left" role="alert">
+                        <p class="font-bold">Important Disclaimer</p>
+                        <p class="text-sm">This is a general privacy policy for informational purposes and does not constitute legal advice. We recommend consulting with a legal professional to ensure full compliance with UAE laws and regulations.</p>
+                    </div>
+                </div>
+
+                <div class="policy-accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Information We Collect</span>
+                            <i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner policy-prose">
+                                <p>We collect information to provide and improve our services. The types of information we may collect include:</p>
+                                <h3>Personal Data</h3>
+                                <p>This is information you voluntarily provide to us when you request a quote, fill out a form, or contact us. It includes your name, email address, phone number, date of birth, Emirates ID details, and vehicle or health information necessary to generate an accurate insurance quote.</p>
+                                <h3>Technical Data</h3>
+                                <p>When you access our website, we may automatically collect information such as your IP address, browser type, operating system, and pages you have viewed. This data helps us understand how users interact with our site and improve its functionality.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>How We Use Your Information</span>
+                            <i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner policy-prose">
+                                <p>We use the information we collect for several purposes:</p>
+                                <ul>
+                                    <li>To provide you with accurate insurance quotes from our network of trusted insurance partners.</li>
+                                    <li>To facilitate the purchase and management of your insurance policies.</li>
+                                    <li>To communicate with you regarding your account, quotes, or policy renewals.</li>
+                                    <li>To respond to your inquiries and provide customer support.</li>
+                                    <li>To improve our website, services, and user experience.</li>
+                                    <li>To comply with legal and regulatory obligations within the UAE.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Sharing of Your Information</span>
+                            <i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner policy-prose">
+                                <p>We do not sell your personal data. We may share your information only in the following situations:</p>
+                                <h3>With Insurance Providers</h3>
+                                <p>To generate quotes and issue policies, we must share your relevant personal and insurance-related information with our third-party insurance partners.</p>
+                                <h3>Legal Requirements</h3>
+                                <p>We may disclose your information if required to do so by law or in response to valid requests by public authorities (e.g., a court or a government agency).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Data Security</span>
+                            <i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner policy-prose">
+                                <p>We implement a variety of administrative, technical, and physical security measures to protect your personal information. We use industry-standard encryption (such as SSL) to protect data transmissions. While we take all reasonable steps to secure your data, please be aware that no security system is impenetrable, and we cannot guarantee the absolute security of our servers.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Your Data Rights</span>
+                            <i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner policy-prose">
+                                <p>You have certain rights regarding your personal data. You may request to:</p>
+                                <ul>
+                                    <li>Access a copy of the personal information we hold about you.</li>
+                                    <li>Correct any inaccurate or incomplete information.</li>
+                                    <li>Request the deletion of your personal data, subject to legal and contractual restrictions.</li>
+                                </ul>
+                                <p>To exercise these rights, please contact us using the information below.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Contact Us</span>
+                            <i data-lucide="chevron-down" class="accordion-icon h-6 w-6"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner policy-prose">
+                                <p>If you have questions or comments about this Privacy Policy, please contact us at:</p>
+                                <p>
+                                    <strong>Reliable Insurance Services</strong><br>
+                                    Email: info@reliableinsurance.ae<br>
+                                    Phone: +971 56 488 6777
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-white">
+            <div class="bg-primary-light">
+                <div class="container mx-auto px-6 lg:px-8 py-8 text-center max-w-7xl">
+                    <img src="images/Reliable-Insurance-Services-Logo.png" alt="Reliable Insurance Services Logo" class="h-16 mx-auto mb-4">
+                    <p class="max-w-2xl mx-auto text-gray-600 mb-6">Your trusted partner for finding the best insurance plans in the UAE. We simplify insurance, making it accessible and affordable for everyone.</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="facebook" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="twitter" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="linkedin" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="instagram" class="h-6 w-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="background-color: var(--footer-dark-color);" class="text-white pt-12 pb-8">
+                <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-8 text-center sm:text-left">
+                        <div class="lg:col-span-1">
+                            <h4 class="font-semibold text-lg mb-4">Insurance</h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li><a href="/motor-insurance" class="hover:text-secondary transition-colors duration-300">Motor Insurance</a></li>
+                                <li><a href="/health-insurance" class="hover:text-secondary transition-colors duration-300">Health Insurance</a></li>
+                                <li><a href="/life-insurance" class="hover:text-secondary transition-colors duration-300">Life Insurance</a></li>
+                                <li><a href="/corporate-insurance" class="hover:text-secondary transition-colors duration-300">Corporate</a></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-1">
+                            <h4 class="font-semibold text-lg mb-4">Support</h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li><a href="/about" class="hover:text-secondary transition-colors duration-300">About Us</a></li>
+                                <li><a href="/faq" class="hover:text-secondary transition-colors duration-300">FAQs</a></li>
+                                <li><a href="/contact" class="hover:text-secondary transition-colors duration-300">Contact Us</a></li>
+                                <li><a href="/privacy-policy" class="hover:text-secondary transition-colors duration-300">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <h4 class="font-semibold text-lg mb-4">Contact Us</h4>
+                            <ul class="text-gray-300 space-y-3">
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="phone" class="h-5 w-5 mr-3 text-secondary"></i><span>+971 56 488 6777</span></li>
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="mail" class="h-5 w-5 mr-3 text-secondary"></i><span>a.askar@reliableinsurance.ae</span></li>
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="mail" class="h-5 w-5 mr-3 text-secondary"></i><span>info@reliableinsurance.ae</span></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-1">
+                             <h4 class="font-semibold text-lg mb-4">Insurance is provided by</h4>
+                             <div class="bg-white p-2 rounded-md inline-block">
+                                <img src="images/liberty_insurance.webp" alt="Insurance Provider Logo" class="h-12">
+                             </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
+                        <p>&copy; 2025 Reliable Insurance Services. All Rights Reserved. Developed by <a href="#" class="font-semibold hover:text-white transition-colors duration-300">Astute Online Solutions</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <div id="quoteModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-2xl w-full transform transition-all scale-95 opacity-0" id="quoteModalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">What type of insurance do you need?</h2>
+                <button id="closeQuoteModalBtn" class="p-2 rounded-full hover:bg-gray-200"><i data-lucide="x" class="h-6 w-6 text-gray-600"></i></button>
+            </div>
+            <p class="text-gray-500 mb-8">Select an option below to get started with your personalized quote.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                <a href="/motor-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="car" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Motor Insurance</span>
+                </a>
+                <a href="/health-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="heart-pulse" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Health Insurance</span>
+                </a>
+                <a href="/corporate-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="building-2" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Corporate Insurance</span>
+                </a>
+                <a href="/life-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="users" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Life Insurance</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div id="contactModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden p-4">
+        <div id="contactModalContent" class="consultant-form-wrapper transform transition-all scale-95 opacity-0">
+             <div class="form-header">
+                <div class="title-wrapper">
+                    <h1 class="form-title">Connect with an Expert</h1>
+                    <button id="closeContactModalBtn" class="close-btn-new">&times;</button>
+                </div>
+            </div>
+            <form id="contactForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                        <div class="error-message">Full name is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message">A valid email address is required.</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                    <div class="error-message" id="phone-error">A valid mobile number is required.</div>
+                </div>
+                <div class="form-group">
+                    <label for="insuranceService">Insurance Service of Interest</label>
+                    <select id="insuranceService" name="insuranceService" required>
+                        <option value="" disabled selected>Please select a service...</option>
+                        <option value="Motor Insurance">Motor Insurance</option>
+                        <option value="Health Insurance">Health Insurance</option>
+                        <option value="Life Insurance">Life Insurance</option>
+                        <option value="Corporate Insurance">Corporate Insurance</option>
+                    </select>
+                    <div class="error-message">Please select an insurance service.</div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" name="message" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Submit Request</button>
+            </form>
+        </div>
+    </div>
+    
+        <!-- === NEW: TIMED POPUP MODAL (v2) === -->
+    <div id="timedPopupModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-[60] hidden p-4">
+        <div id="timedPopupContent" class="timed-popup-container transform transition-all scale-95 opacity-0">
+            <div class="timed-popup-image">
+                <img src="images/callback-banner.png" alt="Friendly insurance consultant" class="object-cover w-full h-full">
+            </div>
+            <div class="timed-popup-form-section">
+                <div class="form-header">
+                    <div class="title-wrapper">
+                        <h1 class="form-title">Need Help Finding a Plan?</h1>
+                        <button id="closeTimedPopupBtn" class="close-btn-new">&times;</button>
+                    </div>
+                    <p class="text-gray-500 mt-2 text-sm">Leave your details and one of our expert consultants will call you back shortly!</p>
+                </div>
+                <form id="timedPopupForm" novalidate>
+                    <div class="form-group">
+                        <label for="popupFullName">Full Name</label>
+                        <input type="text" id="popupFullName" name="fullName" required>
+                        <div class="error-message">Full name is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupPhone">Mobile Number</label>
+                        <input type="tel" id="popupPhone" name="phone" required>
+                        <div class="error-message" id="popup-phone-error">A valid mobile number is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupEmail">Email Address (Optional)</label>
+                        <input type="email" id="popupEmail" name="email">
+                        <div class="error-message">A valid email is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupInsuranceService">Service of Interest (Optional)</label>
+                        <select id="popupInsuranceService" name="insuranceService">
+                            <option value="" disabled selected>Select a service...</option>
+                            <option value="Not Specified">Not Specified</option>
+                            <option value="Motor Insurance">Motor Insurance</option>
+                            <option value="Health Insurance">Health Insurance</option>
+                            <option value="Life Insurance">Life Insurance</option>
+                            <option value="Corporate Insurance">Corporate Insurance</option>
+                        </select>
+                        <div class="error-message">Please select a service.</div>
+                    </div>
+                    <button type="submit" class="btn-submit w-full">Request a Callback</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- === END OF TIMED POPUP MODAL === -->
+
+    <!-- === FLOATING ACTION BUTTONS START === -->
+    <div class="floating-action-buttons">
+        <a href="https://wa.me/971564886777" target="_blank" class="fab-icon fab-whatsapp" data-tooltip="Chat on WhatsApp">
+            <img src="images/whatsapp.svg" alt="Chat on WhatsApp" class="fab-svg-icon">
+        </a>
+    </div>
+    
+    <!-- === FLOATING ACTION BUTTONS END === -->
+    
+   <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/68a39ac1d12976191ccd9ab8/1j2vh91ht';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.18/js/intlTelInput.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+    window.onload = function() {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            preloader.classList.add('loaded');
+        }
+    };
+</script>
+
+</body>
+</html>

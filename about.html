@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Reliable Insurance Services</title>
+    
+    <link rel="icon" href="images/favicon-512.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.18/css/intlTelInput.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* --- Styles for "How We Serve You" Section --- */
+        .service-card {
+            background-color: #fff;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        .service-icon {
+            height: 3rem;
+            width: 3rem;
+            color: var(--primary-color);
+            margin: 0 auto 1.5rem auto;
+        }
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        .service-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        .service-list {
+            list-style-type: none;
+            padding: 0;
+            text-align: left;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        .service-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        .service-list .lucide {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            color: var(--secondary-color);
+            margin-top: 2px;
+        }
+
+        /* --- ENHANCED Styles for "Our Team" Section --- */
+        .team-member-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .team-member-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            transition: opacity 0.4s ease;
+        }
+        .team-member-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .team-member-card:hover img {
+            transform: scale(1.05);
+        }
+        .team-member-brand-icon {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+        .team-member-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            color: white;
+            z-index: 2;
+        }
+        .team-member-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .team-member-designation {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+        }
+        .team-member-quote {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(89, 34, 96, 0.9);
+            color: white;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: all 0.4s ease;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .team-member-card:hover .team-member-quote {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        .team-member-card:hover::after {
+            opacity: 0;
+        }
+        .team-member-quote p {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .team-member-quote .lucide-quote {
+            width: 2.5rem;
+            height: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* --- REDESIGNED Styles for Testimonial Slider --- */
+        .testimonial-section {
+            background-color: var(--primary-light);
+            position: relative;
+        }
+        .testimonial-slider-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            margin: auto;
+        }
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .testimonial-slide {
+            min-width: 100%;
+            box-sizing: border-box;
+            padding: 0 0.5rem;
+        }
+        @media (min-width: 768px) {
+            .testimonial-slide {
+                min-width: 50%;
+            }
+        }
+        @media (min-width: 1024px) {
+            .testimonial-slide {
+                min-width: 33.333%;
+            }
+        }
+        .testimonial-card {
+            background-color: #fff;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .testimonial-quote-icon {
+            width: 3rem;
+            height: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        .testimonial-author-wrapper {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .testimonial-author-info {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .slider-nav:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .slider-prev {
+            left: -1.375rem;
+        }
+        .slider-next {
+            right: -1.375rem;
+        }
+        @media (max-width: 1279px) { /* Hide arrows on smaller screens if they overlap too much */
+            .slider-prev {
+                left: 1rem;
+            }
+            .slider-next {
+                right: 1rem;
+            }
+        }
+        .slider-dots {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .slider-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #d1d5db;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .slider-dot.active {
+            background-color: var(--primary-color);
+        }
+        .team-member-brand-icon img {
+        width: 60%;
+        height: 60%;
+        object-fit: contain;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<div id="preloader">
+    <img src="images/favicon-512.png" alt="Reliable Insurance Logo Emblem" class="preloader-logo">
+</div>
+    <div class="background-pattern"></div>
+
+    <div id="topBar" style="background-color: #2c1030;" class="text-gray-300 text-sm z-50 relative">
+        <div class="container mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center max-w-7xl py-2">
+            <div class="flex items-center mb-2 md:mb-0 text-center md:text-left">
+                <i data-lucide="help-circle" class="h-4 w-4 mr-2 text-secondary flex-shrink-0"></i>
+                <p><span class="font-semibold text-white">Need Assistance?</span> Our experts are here to help you find the perfect plan.</p>
+            </div>
+            <div class="flex items-center space-x-4 md:space-x-6">
+                <a href="mailto:info@reliableinsurance.ae" class="flex items-center hover:text-white transition-colors duration-300"><i data-lucide="mail" class="h-4 w-4 mr-2"></i><span>info@reliableinsurance.ae</span></a>
+                <a href="tel:+971564886777" class="flex items-center hover:text-white transition-colors duration-300"><i data-lucide="phone" class="h-4 w-4 mr-2"></i><span>+971 56 488 6777</span></a>
+            </div>
+        </div>
+    </div>
+    
+    <header id="mainHeader" class="bg-white sticky top-0 z-40 transition-shadow duration-300">
+        <nav class="container mx-auto px-6 lg:px-8 flex justify-between items-center max-w-7xl">
+            <div class="flex-shrink-0">
+                <a href="/" class="logo-link flex items-center">
+                    <img src="images/Reliable-Insurance-Services-Logo.png" alt="Reliable Insurance Services Logo" class="logo-img">
+                    <img src="images/favicon-512.png" alt="Reliable Insurance Icon" class="favicon-img">
+                </a>
+            </div>
+            <div class="hidden lg:flex items-center space-x-8">
+                <div class="relative group">
+                    <a href="/motor-insurance" class="nav-link text-gray-600 hover:text-primary font-medium flex items-center">
+                        Motor Insurance
+                        <i data-lucide="chevron-down" class="h-4 w-4 ml-1 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <div class="absolute top-full -left-4 pt-4 hidden group-hover:block z-50">
+                        <div class="bg-white border border-gray-200 rounded-lg shadow-xl dropdown-menu">
+                            <a href="/car-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Car Insurance</a>
+                            <a href="/bike-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Bike Insurance</a>
+                            <a href="/fleet-insurance" class="block w-56 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Fleet Insurance</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <a href="/health-insurance" class="nav-link text-gray-600 hover:text-primary font-medium flex items-center">
+                        Health Insurance
+                        <i data-lucide="chevron-down" class="h-4 w-4 ml-1 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <div class="absolute top-full -left-4 pt-4 hidden group-hover:block z-50">
+                        <div class="bg-white border border-gray-200 rounded-lg shadow-xl dropdown-menu">
+                            <a href="/health-insurance" class="block w-64 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Health Insurance for All</a>
+                            <a href="/individual-health-insurance" class="block w-64 px-4 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition-colors">Individual Health Insurance</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="/life-insurance" class="nav-link text-gray-600 hover:text-primary font-medium">Life Insurance</a>
+                <a href="/corporate-insurance" class="nav-link text-gray-600 hover:text-primary font-medium">Corporate Insurance</a>
+            </div>
+            <div class="hidden lg:flex items-center">
+            <button id="getQuoteBtnHeader" class="btn-gradient">
+                    Get a Quote
+                </button>
+            </div>
+            <button id="mobileMenuBtn" class="lg:hidden ml-4 p-2">
+                <i data-lucide="menu" class="h-8 w-8 text-gray-700"></i>
+            </button>
+        </nav>
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-200">
+            <div class="px-6 py-3">
+                <span class="block text-gray-800 font-semibold">Motor Insurance</span>
+                <div class="pl-4 mt-2 space-y-2">
+                    <a href="/car-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Car Insurance</a>
+                    <a href="/bike-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Bike Insurance</a>
+                    <a href="/fleet-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Fleet Insurance</a>
+                </div>
+            </div>
+            <div class="px-6 py-3">
+                <span class="block text-gray-800 font-semibold">Health Insurance</span>
+                <div class="pl-4 mt-2 space-y-2">
+                    <a href="/health-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Health Insurance for All</a>
+                    <a href="/individual-health-insurance" class="block text-gray-600 hover:bg-primary-light hover:text-primary rounded p-2">Individual Health Insurance</a>
+                </div>
+            </div>
+            <a href="/life-insurance" class="block px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary">Life Insurance</a>
+            <a href="/corporate-insurance" class="block px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary">Corporate Insurance</a>
+            <div class="p-4">
+                <button id="getQuoteBtnMobile" class="btn-gradient w-full">
+                    Get a Quote
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="py-20 bg-primary-light">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-primary">About Reliable Insurance Services</h1>
+                <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">Your trusted partner in navigating the world of insurance. Learn about our mission, values, and the team dedicated to protecting you.</p>
+            </div>
+        </section>
+
+        <section class="py-24">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=2070&auto=format&fit=crop" alt="Team collaborating in a modern office" class="rounded-lg shadow-xl">
+                    </div>
+                    <div>
+                        <span class="text-secondary font-semibold">Our Mission</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">Simplifying Insurance, Building Trust</h2>
+                        <p class="text-gray-600 mb-4 leading-relaxed">Founded with the vision to make insurance accessible and understandable for everyone in the UAE, Reliable Insurance Services was born out of a desire to put the customer first. We saw a need for a brokerage that not only offered competitive policies but also provided genuine, unbiased advice.</p>
+                        <p class="text-gray-600 leading-relaxed">Our mission is to empower our clients—individuals, families, and businesses—to make informed decisions about their security. We are committed to building lasting relationships based on transparency, integrity, and unwavering support, from the first quote to the final claim.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                <div class="text-center mb-16">
+                    <h2 class="section-title-v3">How We Serve You</h2>
+                    <p class="text-gray-600 mt-6 text-lg max-w-3xl mx-auto">From understanding your unique needs to settling your claims, our goal is to provide a seamless and supportive insurance journey.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="service-card">
+                        <i data-lucide="shopping-cart" class="service-icon"></i>
+                        <h3 class="service-title">Buying Insurance</h3>
+                        <p class="service-description">Our smart platform registers your needs and presents tailored policies from top insurers, ensuring you get the perfect fit.</p>
+                        <ul class="service-list">
+                            <li><i data-lucide="scan-line"></i><span>Advanced tech to find customized plans.</span></li>
+                            <li><i data-lucide="handshake"></i><span>Partnerships with 34+ trusted insurers.</span></li>
+                            <li><i data-lucide="badge-percent"></i><span>Exclusive discounts for the best value.</span></li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <i data-lucide="sliders-horizontal" class="service-icon"></i>
+                        <h3 class="service-title">Managing Insurance</h3>
+                        <p class="service-description">Our expert team assists you at every step. From finding your policy to buying it, you are always in control.</p>
+                        <ul class="service-list">
+                            <li><i data-lucide="edit"></i><span>Easily customize or update your policy anytime.</span></li>
+                            <li><i data-lucide="file-check-2"></i><span>Check your policy status and file claims online.</span></li>
+                            <li><i data-lucide="refresh-cw"></i><span>Renew instantly with no extra paperwork.</span></li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <i data-lucide="shield-check" class="service-icon"></i>
+                        <h3 class="service-title">Claim Settlement</h3>
+                        <p class="service-description">We provide end-to-end support throughout your journey, from purchase to claim settlement.</p>
+                        <ul class="service-list">
+                            <li><i data-lucide="user-check"></i><span>Free nominee assistance for term insurance.</span></li>
+                            <li><i data-lucide="file-input"></i><span>Simple claim filing to access your full benefits.</span></li>
+                            <li><i data-lucide="award"></i><span>Fair settlements that protect your interests.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                <div class="text-center mb-16">
+                    <span class="text-secondary font-semibold">Our Core Principles</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2">The Values That Guide Us</h2>
+                    <p class="text-gray-500 mt-4 max-w-3xl mx-auto">Our values are the bedrock of our company culture and define how we interact with our clients, partners, and each other.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white p-8 rounded-lg text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl border">
+                        <i data-lucide="gem" class="h-12 w-12 text-primary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Integrity</h3>
+                        <p class="text-gray-600">We operate with honesty and transparency, always prioritizing your best interests.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl border">
+                        <i data-lucide="user-check" class="h-12 w-12 text-primary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Client-Centric</h3>
+                        <p class="text-gray-600">You are at the heart of everything we do. Your needs drive our recommendations.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl border">
+                        <i data-lucide="graduation-cap" class="h-12 w-12 text-primary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Expertise</h3>
+                        <p class="text-gray-600">Our team consists of seasoned professionals with deep industry knowledge.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl border">
+                        <i data-lucide="sparkles" class="h-12 w-12 text-primary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Excellence</h3>
+                        <p class="text-gray-600">We strive for the highest standards in service, advice, and support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                <div class="text-center mb-16">
+                    <h2 class="section-title-v3">Meet Our Leadership</h2>
+                    <p class="text-gray-600 mt-6 text-lg max-w-3xl mx-auto">We are a team of passionate insurance professionals dedicated to providing you with expert guidance and exceptional service.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="team-member-card">
+                        <div class="team-member-brand-icon"><img src="images/favicon-512.png" alt="Icon"></div>
+                        <img src="images/sageer.jpg" alt="Sageer Noorudheen">
+                        <div class="team-member-info">
+                            <h3 class="team-member-name">Sageer Noorudheen</h3>
+                            <p class="team-member-designation">Founder & CEO</p>
+                        </div>
+                        <div class="team-member-quote">
+                            <i data-lucide="quote" class="lucide-quote"></i>
+                            <p>"Our goal is to build a legacy of trust, one client at a time."</p>
+                        </div>
+                    </div>
+                    <div class="team-member-card">
+                        <div class="team-member-brand-icon"><img src="images/favicon-512.png" alt="Icon"></div>
+                        <img src="images/Ali.jpg" alt="Ali Ashkar">
+                        <div class="team-member-info">
+                            <h3 class="team-member-name">Ali Ashkar</h3>
+                            <p class="team-member-designation">Managing Director</p>
+                        </div>
+                        <div class="team-member-quote">
+                            <i data-lucide="quote" class="lucide-quote"></i>
+                            <p>"Efficiency and empathy are the pillars of excellent customer service."</p>
+                        </div>
+                    </div>
+                    <div class="team-member-card">
+                        <div class="team-member-brand-icon"><img src="images/favicon-512.png" alt="Icon"></div>
+                        <img src="https://placehold.co/400x500/333333/FFFFFF?text=Team" alt="David Chen">
+                        <div class="team-member-info">
+                            <h3 class="team-member-name">David Chen</h3>
+                            <p class="team-member-designation">Chief Technology Officer</p>
+                        </div>
+                        <div class="team-member-quote">
+                            <i data-lucide="quote" class="lucide-quote"></i>
+                            <p>"We use technology not to replace human connection, but to enhance it."</p>
+                        </div>
+                    </div>
+                    <div class="team-member-card">
+                        <div class="team-member-brand-icon"><img src="images/favicon-512.png" alt="Icon"></div>
+                        <img src="https://placehold.co/400x500/666666/FFFFFF?text=Team" alt="Maria Rodriguez">
+                        <div class="team-member-info">
+                            <h3 class="team-member-name">Maria Rodriguez</h3>
+                            <p class="team-member-designation">Lead Insurance Advisor</p>
+                        </div>
+                        <div class="team-member-quote">
+                            <i data-lucide="quote" class="lucide-quote"></i>
+                            <p>"The best policy is one that lets you live your life without worry."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 testimonial-section">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl relative">
+                <div class="text-center mb-16">
+                    <h2 class="section-title-v3">What Our Clients Say</h2>
+                    <p class="text-gray-600 mt-6 text-lg max-w-3xl mx-auto">We are proud to have earned the trust of individuals and businesses across the UAE. Here’s what they have to say about their experience.</p>
+                </div>
+                <div class="testimonial-slider-container">
+                    <div class="testimonial-track">
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <i data-lucide="quote" class="testimonial-quote-icon"></i>
+                                <p class="testimonial-text">"The team at Reliable Insurance made getting our corporate health plan incredibly simple. Their advice was clear, and they found us a policy that was both comprehensive and cost-effective. Highly recommended!"</p>
+                                <div class="testimonial-author-wrapper">
+                                    <p class="testimonial-author">Hassan Al-Futtaim</p>
+                                    <p class="testimonial-author-info">HR Manager, Apex Innovations</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <i data-lucide="quote" class="testimonial-quote-icon"></i>
+                                <p class="testimonial-text">"I needed car insurance urgently, and their online platform was a lifesaver. I compared quotes and got my policy in less than 15 minutes. The pricing was much better than other sites I checked. Fantastic service!"</p>
+                                <div class="testimonial-author-wrapper">
+                                    <p class="testimonial-author">Priya Sharma</p>
+                                    <p class="testimonial-author-info">Marketing Executive</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <i data-lucide="quote" class="testimonial-quote-icon"></i>
+                                <p class="testimonial-text">"As an expat, navigating insurance for my family was daunting. The advisor I spoke to was patient and knowledgeable, and helped me find the perfect family health plan. True to their name, they are reliable."</p>
+                                <div class="testimonial-author-wrapper">
+                                    <p class="testimonial-author">James O'Connell</p>
+                                    <p class="testimonial-author-info">Project Manager</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <i data-lucide="quote" class="testimonial-quote-icon"></i>
+                                <p class="testimonial-text">"The team at Reliable Insurance made getting our corporate health plan incredibly simple. Their advice was clear, and they found us a policy that was both comprehensive and cost-effective. Highly recommended!"</p>
+                                <div class="testimonial-author-wrapper">
+                                    <p class="testimonial-author">Hassan Al-Futtaim</p>
+                                    <p class="testimonial-author-info">HR Manager, Apex Innovations</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-nav slider-prev"><i data-lucide="chevron-left"></i></div>
+                <div class="slider-nav slider-next"><i data-lucide="chevron-right"></i></div>
+                <div class="slider-dots"></div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-gradient-to-r from-[#592260] to-[#00a89c] text-white">
+            <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold mb-4">Ready to Get Protected?</h2>
+                    <p class="mb-8 max-w-2xl mx-auto opacity-90">Experience the Reliable difference. Get a personalized quote or speak to one of our friendly advisors today.</p>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-4">
+                         <button id="getQuoteBtnCta" class="btn-gradient text-lg py-4 px-10">
+                            Get a Free Quote
+                        </button>
+                        <a href="contact.html" class="bg-white/20 hover:bg-white/30 text-white font-bold py-4 px-10 rounded-lg text-lg transition duration-300">
+                           Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-white">
+            <div class="bg-primary-light">
+                <div class="container mx-auto px-6 lg:px-8 py-8 text-center max-w-7xl">
+                    <img src="images/Reliable-Insurance-Services-Logo.png" alt="Reliable Insurance Services Logo" class="h-16 mx-auto mb-4">
+                    <p class="max-w-2xl mx-auto text-gray-600 mb-6">Your trusted partner for finding the best insurance plans in the UAE. We simplify insurance, making it accessible and affordable for everyone.</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="facebook" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="twitter" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="linkedin" class="h-6 w-6"></i></a>
+                        <a href="#" class="p-2 bg-white rounded-full text-primary shadow-md hover:bg-secondary hover:text-white transition-all duration-300 transform hover:scale-110"><i data-lucide="instagram" class="h-6 w-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="background-color: var(--footer-dark-color);" class="text-white pt-12 pb-8">
+                <div class="container mx-auto px-6 lg:px-8 max-w-7xl">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-8 text-center sm:text-left">
+                        <div class="lg:col-span-1">
+                            <h4 class="font-semibold text-lg mb-4">Insurance</h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li><a href="/motor-insurance" class="hover:text-secondary transition-colors duration-300">Motor Insurance</a></li>
+                                <li><a href="/health-insurance" class="hover:text-secondary transition-colors duration-300">Health Insurance</a></li>
+                                <li><a href="/life-insurance" class="hover:text-secondary transition-colors duration-300">Life Insurance</a></li>
+                                <li><a href="/corporate-insurance" class="hover:text-secondary transition-colors duration-300">Corporate</a></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-1">
+                            <h4 class="font-semibold text-lg mb-4">Support</h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li><a href="/about" class="hover:text-secondary transition-colors duration-300">About Us</a></li>
+                                <li><a href="/faq" class="hover:text-secondary transition-colors duration-300">FAQs</a></li>
+                                <li><a href="/contact" class="hover:text-secondary transition-colors duration-300">Contact Us</a></li>
+                                <li><a href="/privacy-policy" class="hover:text-secondary transition-colors duration-300">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <h4 class="font-semibold text-lg mb-4">Contact Us</h4>
+                            <ul class="text-gray-300 space-y-3">
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="phone" class="h-5 w-5 mr-3 text-secondary"></i><span>+971 56 488 6777</span></li>
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="mail" class="h-5 w-5 mr-3 text-secondary"></i><span>a.askar@reliableinsurance.ae</span></li>
+                                <li class="flex items-center justify-center sm:justify-start"><i data-lucide="mail" class="h-5 w-5 mr-3 text-secondary"></i><span>info@reliableinsurance.ae</span></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-1">
+                             <h4 class="font-semibold text-lg mb-4">Insurance is provided by</h4>
+                             <div class="bg-white p-2 rounded-md inline-block">
+                                <img src="images/liberty_insurance.webp" alt="Insurance Provider Logo" class="h-12">
+                             </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
+                        <p>&copy; 2025 Reliable Insurance Services. All Rights Reserved. Developed by <a href="#" class="font-semibold hover:text-white transition-colors duration-300">Astute Online Solutions</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <div id="quoteModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-2xl w-full transform transition-all scale-95 opacity-0" id="quoteModalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">What type of insurance do you need?</h2>
+                <button id="closeQuoteModalBtn" class="p-2 rounded-full hover:bg-gray-200"><i data-lucide="x" class="h-6 w-6 text-gray-600"></i></button>
+            </div>
+            <p class="text-gray-500 mb-8">Select an option below to get started with your personalized quote.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                <a href="/motor-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="car" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Motor Insurance</span>
+                </a>
+                <a href="/health-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="heart-pulse" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Health Insurance</span>
+                </a>
+                <a href="/corporate-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="building-2" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Corporate Insurance</span>
+                </a>
+                <a href="/life-quote" class="group block p-6 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-light transition text-center">
+                    <i data-lucide="users" class="h-10 w-10 mx-auto text-gray-400 group-hover:text-primary transition mb-3"></i>
+                    <span class="font-semibold text-gray-700 group-hover:text-primary">Life Insurance</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div id="contactModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden p-4">
+        <div id="contactModalContent" class="consultant-form-wrapper transform transition-all scale-95 opacity-0">
+             <div class="form-header">
+                <div class="title-wrapper">
+                    <h1 class="form-title">Connect with an Expert</h1>
+                    <button id="closeContactModalBtn" class="close-btn-new">&times;</button>
+                </div>
+            </div>
+            <form id="contactForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                        <div class="error-message">Full name is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message">A valid email address is required.</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                    <div class="error-message" id="phone-error">A valid mobile number is required.</div>
+                </div>
+                <div class="form-group">
+                    <label for="insuranceService">Insurance Service of Interest</label>
+                    <select id="insuranceService" name="insuranceService" required>
+                        <option value="" disabled selected>Please select a service...</option>
+                        <option value="Motor Insurance">Motor Insurance</option>
+                        <option value="Health Insurance">Health Insurance</option>
+                        <option value="Life Insurance">Life Insurance</option>
+                        <option value="Corporate Insurance">Corporate Insurance</option>
+                    </select>
+                    <div class="error-message">Please select an insurance service.</div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" name="message" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Submit Request</button>
+            </form>
+        </div>
+    </div>
+    
+        <!-- === NEW: TIMED POPUP MODAL (v2) === -->
+    <div id="timedPopupModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-[60] hidden p-4">
+        <div id="timedPopupContent" class="timed-popup-container transform transition-all scale-95 opacity-0">
+            <div class="timed-popup-image">
+                <img src="images/callback-banner.png" alt="Friendly insurance consultant" class="object-cover w-full h-full">
+            </div>
+            <div class="timed-popup-form-section">
+                <div class="form-header">
+                    <div class="title-wrapper">
+                        <h1 class="form-title">Need Help Finding a Plan?</h1>
+                        <button id="closeTimedPopupBtn" class="close-btn-new">&times;</button>
+                    </div>
+                    <p class="text-gray-500 mt-2 text-sm">Leave your details and one of our expert consultants will call you back shortly!</p>
+                </div>
+                <form id="timedPopupForm" novalidate>
+                    <div class="form-group">
+                        <label for="popupFullName">Full Name</label>
+                        <input type="text" id="popupFullName" name="fullName" required>
+                        <div class="error-message">Full name is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupPhone">Mobile Number</label>
+                        <input type="tel" id="popupPhone" name="phone" required>
+                        <div class="error-message" id="popup-phone-error">A valid mobile number is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupEmail">Email Address (Optional)</label>
+                        <input type="email" id="popupEmail" name="email">
+                        <div class="error-message">A valid email is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupInsuranceService">Service of Interest (Optional)</label>
+                        <select id="popupInsuranceService" name="insuranceService">
+                            <option value="" disabled selected>Select a service...</option>
+                            <option value="Not Specified">Not Specified</option>
+                            <option value="Motor Insurance">Motor Insurance</option>
+                            <option value="Health Insurance">Health Insurance</option>
+                            <option value="Life Insurance">Life Insurance</option>
+                            <option value="Corporate Insurance">Corporate Insurance</option>
+                        </select>
+                        <div class="error-message">Please select a service.</div>
+                    </div>
+                    <button type="submit" class="btn-submit w-full">Request a Callback</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- === END OF TIMED POPUP MODAL === -->
+
+    <!-- === FLOATING ACTION BUTTONS START === -->
+    <div class="floating-action-buttons">
+        <a href="https://wa.me/971564886777" target="_blank" class="fab-icon fab-whatsapp" data-tooltip="Chat on WhatsApp">
+            <img src="images/whatsapp.svg" alt="Chat on WhatsApp" class="fab-svg-icon">
+        </a>
+    </div>
+    
+    <!-- === FLOATING ACTION BUTTONS END === -->
+    
+   <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/68a39ac1d12976191ccd9ab8/1j2vh91ht';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.18/js/intlTelInput.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons(); 
+
+            // --- Testimonial Slider ---
+            const sliderContainer = document.querySelector('.testimonial-slider-container');
+            if (sliderContainer) {
+                const track = sliderContainer.querySelector('.testimonial-track');
+                const slides = Array.from(track.children);
+                const nextButton = sliderContainer.parentElement.querySelector('.slider-next');
+                const prevButton = sliderContainer.parentElement.querySelector('.slider-prev');
+                const dotsNav = sliderContainer.parentElement.querySelector('.slider-dots');
+
+                if (!track || !nextButton || !prevButton || !dotsNav) return;
+
+                const slideWidth = slides[0].getBoundingClientRect().width;
+                const visibleSlides = Math.round(sliderContainer.offsetWidth / slideWidth);
+                const slideCount = slides.length / 2;
+                let currentIndex = 0;
+                let intervalId;
+
+                for (let i = 0; i < slideCount; i++) {
+                    const dot = document.createElement('button');
+                    dot.classList.add('slider-dot');
+                    if (i === 0) dot.classList.add('active');
+                    dotsNav.appendChild(dot);
+                }
+                const dots = Array.from(dotsNav.children);
+
+                const moveToSlide = (index) => {
+                    track.style.transition = 'transform 0.5s ease-in-out';
+                    track.style.transform = 'translateX(-' + (slideWidth * index) + 'px)';
+                    currentIndex = index;
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    dots[index % slideCount].classList.add('active');
+                };
+                
+                const resetInterval = () => {
+                    clearInterval(intervalId);
+                    intervalId = setInterval(autoScroll, 5000);
+                };
+
+                const autoScroll = () => {
+                    let nextIndex = currentIndex + 1;
+                    if (nextIndex >= slides.length - visibleSlides + 1) {
+                         // Approaching the end of the full track
+                        track.style.transition = 'none';
+                        currentIndex = nextIndex % slideCount;
+                        track.style.transform = 'translateX(-' + (slideWidth * currentIndex) + 'px)';
+                        setTimeout(() => { // Allow DOM to update
+                           autoScroll();
+                        }, 50);
+                        return;
+                    }
+                     moveToSlide(nextIndex);
+                };
+
+                nextButton.addEventListener('click', () => {
+                    let nextIndex = currentIndex + 1;
+                    if (nextIndex >= slideCount) nextIndex = 0;
+                    moveToSlide(nextIndex);
+                    resetInterval();
+                });
+
+                prevButton.addEventListener('click', () => {
+                    let prevIndex = currentIndex - 1;
+                    if (prevIndex < 0) prevIndex = slideCount - 1;
+                    moveToSlide(prevIndex);
+                    resetInterval();
+                });
+                
+                dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        moveToSlide(index);
+                        resetInterval();
+                    });
+                });
+
+                intervalId = setInterval(autoScroll, 5000);
+            }
+        });
+    </script>
+<script>
+    window.onload = function() {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            preloader.classList.add('loaded');
+        }
+    };
+</script>
+</body>
+</html>
